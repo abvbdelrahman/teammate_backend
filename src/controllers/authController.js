@@ -8,7 +8,12 @@ const { createPaymentForUser } = require('./paymentsController');
 const catchAsync = require('../utils/catchAsync');
 
 // إعدادات JWT
-const JWT_SECRET = process.env.JWT_SECRET || 'your_jwt_secret';
+const JWT_SECRET = process.env.JWT_SECRET;
+if (!JWT_SECRET) {
+  throw new Error(
+    'JWT_SECRET is not set. Copy .env.example to .env and set JWT_SECRET before starting the server.'
+  );
+}
 const JWT_EXPIRES_IN = '7d';
 
 const createSendToken = (user, res, message = 'Success') => {
